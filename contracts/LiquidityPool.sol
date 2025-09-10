@@ -73,7 +73,7 @@ contract LiquidityPool is ERC20, ERC20Burnable, Ownable {
             lpToMint = sqrt(_memeAmount * msg.value);
         } else {
             uint256 requiredMeme = (memeAmount * msg.value) / ethAmount;
-            if (memeAmount >= requiredMeme) {
+            if (_memeAmount >= requiredMeme) {
                 require(
                     MemeToken(memeTokenAddress).transferFrom(
                         msg.sender,
